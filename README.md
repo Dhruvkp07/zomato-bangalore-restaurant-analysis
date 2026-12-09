@@ -3,7 +3,7 @@
 
 ## What Got Me Started on This
 
-Ever wondered what makes some restaurants more popular than others in Bangalore? With so many dining options available, I was curious to dig into the data and see what patterns emerge from actual customer behavior on Zomato.
+Ever wondered what makes some restaurants more popular than others in Bangalore? With so many dining options available, I was curious to dig into the data and see what patterns emerge from Zomato restaurant listings.
 
 Working with over **51,000 restaurant records** from Bangalore, this project became a fascinating exploration of the city's dining landscape.
 
@@ -21,9 +21,9 @@ This wasn't just any dataset - it was real business data from Zomato with:
 The data was pretty messy when I started - ratings were in formats like "4.1/5", costs had commas everywhere, and there were inconsistent location names. Spent quite a bit of time standardizing everything, but that's half the fun of real data work!
 
 **Interesting Patterns I Found:**
-• **Online vs Offline**: Way more restaurants offer online delivery than table booking - makes sense given Bangalore's traffic!
-• **Location Hotspots**: Koramangala and BTM are restaurant goldmines (no surprise to anyone who's lived in Bangalore)
-• **The Popularity Paradox**: Just because a restaurant has many outlets doesn't mean it has the highest ratings or costs
+• **Service availability** — More listings are flagged for online ordering than for table booking.
+• **Location Hotspots** — Koramangala and BTM have many listings in the cleaned dataset.
+• **Rating and cost comparisons** — Average ratings and costs vary among the ten names with the most listing rows.
 • **Cost Distribution**: Found some fascinating patterns in how pricing varies across different areas
 
 ## My Approach to the Analysis
@@ -35,10 +35,9 @@ The data was pretty messy when I started - ratings were in formats like "4.1/5",
 • Consolidated similar locations (like all the Koramangala sub-areas)
 
 **Exploration & Insights:**
-• Analyzed online ordering vs table booking trends
-• Mapped restaurant distribution across Bangalore
-• Compared costs and ratings for popular restaurant chains
-• Looked at what drives customer satisfaction
+• Summarized online ordering and table booking flags
+• Counted listings by location across Bangalore
+• Compared average costs and ratings for the ten most frequently listed restaurant names
 
 ## Tools I Used
 
@@ -50,26 +49,18 @@ The data was pretty messy when I started - ratings were in formats like "4.1/5",
 
 ## Key Findings That Surprised Me
 
-**Service Preferences:**
-• Most restaurants focus on delivery over dine-in experiences
-• Table booking is still not widely adopted
-
-**Geographic Patterns:**
-• Clear clustering of restaurants in tech hubs
-• Different areas have distinct pricing patterns
-
-**Business Insights:**
-• Popular restaurant chains don't always have the highest ratings
-• There's no direct correlation between outlet count and customer satisfaction
+- The online-ordering bar chart counts cleaned listing rows by their `online_order` flag. The pie chart uses `book_table` despite its online-ordering title. Its slices show the percentage of cleaned listings with each table-booking flag. These flags record service availability. The dataset columns used in these charts contain no order or booking volumes.
+- The location chart counts cleaned listing rows by location after regrouping location labels.
+- The cost and rating charts select the ten restaurant names that occur most often in the cleaned rows and compute averages for each name. A single outlet can contribute multiple listings, so the ranking measures listing frequency.
 
 ## What's in This Repository
 
-• `notebooks/zomato_bangalore_analysis.ipynb` - Complete analysis journey
-• `README.md` - This overview
+- [Zomato.ipynb](./Zomato.ipynb) — Complete analysis with saved charts
+- `README.md` — This overview
 
 ## Dive Into the Analysis
 
-[Open in Google Colab](https://colab.research.google.com/drive/1JyINv0Bq6xDjb7mVq9bnm_E2PpAsv1YE?usp=sharing)
+[View the notebook on GitHub](./Zomato.ipynb) or [open the checked-in notebook in Google Colab](https://colab.research.google.com/github/Dhruvkp07/zomato-bangalore-restaurant-analysis/blob/main/Zomato.ipynb).
 
 ## What This Project Taught Me
 
